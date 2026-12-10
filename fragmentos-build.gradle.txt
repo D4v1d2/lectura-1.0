@@ -1,0 +1,29 @@
+// Copiar en app/build.gradle (no reemplaza el archivo completo)
+
+// Dentro de dependencies { }
+implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7'
+testImplementation 'junit:junit:4.13.2'
+
+// Fuera de dependencies
+def keystoreProps = new Properties()
+rootProject.file('keystore.properties').withInputStream { keystoreProps.load(it) }
+
+android {
+    // ...configuración existente
+    signingConfigs {
+        release {
+            storeFile file('mock_release_key.jks')
+            storePassword keystoreProps['storePassword']
+            keyAlias keystoreProps['keyAlias']
+            keyPassword keystoreProps['keyPassword']
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+}
